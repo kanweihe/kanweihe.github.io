@@ -366,6 +366,11 @@ figcaption { font: 500 1.52rem/1.2 var(--hand); text-align: center; margin-top: 
     border-top: 1px solid var(--rule);
   }
   .project-dock a { padding: 16px 0 22px; }
+  .project-dock small {
+    font-size: clamp(.825rem, var(--width) / 17, .9rem);
+    letter-spacing: -.015em;
+    gap: 4px;
+  }
   .project-dock a:focus-visible { outline-offset: -1px; }
 }
 /* On laptops the temporary drawer borrows space from both margins. */

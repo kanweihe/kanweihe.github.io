@@ -14,7 +14,7 @@ phd_notice: "I’m looking to start a PhD in 2027/28."
 projects:
   - title: "Robot Parkour Under Disturbances"
     zh: "机器人抗扰跑酷"
-    url: "https://github.com/kanweihe/guard"
+    url: "https://kanweihe.github.io/guard/"
 
 zh:
   location: "中国南京"
