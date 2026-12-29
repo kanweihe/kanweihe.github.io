@@ -17,6 +17,7 @@ For a new publication or blog post, create the English page first. Add its trans
 ## Home page
 
 - `_data/profile.yml` contains the names, contact links, PhD notice, photos, education, research interests and lab experience. Set `phd_notice` to an empty string to hide the notice.
+- Add project links under `projects` in the same file. Each has an English `title`, a Chinese `zh` title and a shared `url`. The panel opens by default on wide screens and collapses to a tab on smaller screens.
 - The first entry in `snapshots` is the opening photograph. Each entry has a site-relative `src`, descriptive `alt`, a short `caption` and an optional CSS `position` to adjust the crop. If there are no entries, the portrait in `photo` is used.
 - `_layouts/home.html` contains the introduction and the links to the lab and volleyball stories. The research experience section automatically links to the newest blog entry tagged `CoRoLab`.
 - The navigation keys `publications`, `blogs` and `volleyball` match their URL paths.
@@ -25,7 +26,7 @@ For a new publication or blog post, create the English page first. Add its trans
 
 Copy a folder under `publications/`, give it a new slug, then edit `index.md`. Keep the fields `layout: publication`, `nav: publications`, `lang: en` and `content_type: publication`.
 
-The list sorts by ascending `order`. The home page features the first two entries. Set `year`, `title`, `authors`, `venue`, `status` and `summary` in the front matter. Write the overview in Markdown beneath it.
+The full list sorts by ascending `order`. The home page shows the two most recent entries by `date` (YYYY-MM-DD) or `year`. Within a year, dated entries come first and ties use ascending `order`. Set `year`, `title`, `authors`, `venue`, `status` and `summary` in the front matter. Write the overview in Markdown beneath it.
 
 - `short_venue` is optional and overrides the long venue name in lists.
 - `illustration` is optional. The existing drawings in `assets/images/` use a 360 × 230 viewBox.
@@ -33,7 +34,7 @@ The list sorts by ascending `order`. The home page features the first two entrie
 
 ## Blog and volleyball
 
-Each blog entry lives in `blogs/<slug>/index.md` with its pictures in a sibling `pictures/` directory. Follow the front matter in `blogs/corolab-research-experience/index.md`. The blog index sorts by descending date. The home page features the newest post below selected publications. Use a site-relative path for the cover and relative paths for photos in the article.
+Each blog entry lives in `blogs/<slug>/index.md` with its pictures in a sibling `pictures/` directory. Follow the front matter in `blogs/corolab-research-experience/index.md`. The blog index sorts by descending date. The home page shows the two newest posts in a separate section. Use a site-relative path for the cover and relative paths for photos in the article.
 
 For Chinese titles, the optional `title_break` field gives the number of characters in the first phrase. The title stays on one line when it fits and wraps between phrases on narrower screens.
 

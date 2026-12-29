@@ -9,16 +9,23 @@ cv: "/assets/files/CV_Chinese.pdf"
 github: "https://github.com/Mikasa011110"
 google_scholar: "https://scholar.google.co.uk/citations?user=hQEDejMAAAAJ&hl=en"
 
-phd_notice: "I’m looking to start a PhD in 2027."
+phd_notice: "I’m looking to start a PhD in 2027/28."
+
+projects:
+  - title: "Robot Parkour Under Disturbances"
+    zh: "机器人抗扰跑酷"
+    url: "https://github.com/kanweihe/guard"
 
 zh:
   location: "中国南京"
-  phd_notice: "我正在寻找 2027 年入学的博士机会。"
+  phd_notice: "我正在寻找 2027 或 2028 年入学的博士机会。"
   research_interests:
-    - title: "世界模型"
-      description: "背对一张桌子时，我们依然知道它在哪儿。机器人能不能通过视觉、听觉和触觉，建立类似的空间认知？我也想了解视觉语言动作模型如何利用这些信息来指导行动。"
     - title: "强化学习"
-      description: "机器人在房间另一头就能看到杯子，可它得走多近才能把杯子拿起来？我想弄清楚，用 PPO 或 DQN 训练的智能体是怎么学会在合适的时机前进或停下的。"
+      description: "机器人在房间另一头就能看到杯子，可它得走多近才能拿到？我想弄清楚，它是怎么通过一次次尝试，学会什么时候该往前走、什么时候该停下的。"
+    - title: "机器人运动控制"
+      description: "人形机器人在跨越障碍时突然被推了一下，下一步该落在哪里？我关心它怎样调整步幅和身体姿态，重新站稳，接着跑下去。"
+    - title: "机器人感知"
+      description: "双手搬起一个纸箱，即使看不见里面的书，我也能感觉到哪边更重。我想知道，机器人能不能结合视觉和双手的受力变化，判断箱子里的重量分布。"
 
 snapshots:
   - src: "/blogs/corolab-research-experience/pictures/2.jpg"
@@ -92,7 +99,9 @@ research_experience:
     thanks: "实验室由 Angelo Cangelosi 教授主持。特别感谢 Fangjun Li 博士和 Zhegong Shangguan 博士在研究中给我的指导。"
 
 research_interests:
-  - title: "World models"
-    description: "When we turn away from a table, we still know where it is. I’m interested in how robots build a similar sense of space from sight, sound and touch, and how vision-language-action models use that knowledge."
   - title: "Reinforcement learning"
-    description: "A robot can see a mug from across the room. How does it learn to get close enough to pick it up? I’m interested in how agents trained with PPO or DQN learn when to move and when to stop."
+    description: "A robot can see a mug from across the room. How close does it need to get to pick it up? I study how it learns through trial and error when to move forward and when to stop."
+  - title: "Robot motion control"
+    description: "If a humanoid gets a shove as it clears an obstacle, where should its next foot land? I’m interested in how it can adjust its stride and posture to regain balance and keep running."
+  - title: "Robot perception"
+    description: "When I lift a box of books, I can feel which side is heavier without seeing inside. Can a robot combine what it sees with the forces it feels in each hand to tell how the weight is distributed?"

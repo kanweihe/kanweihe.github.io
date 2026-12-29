@@ -44,6 +44,28 @@
     if (!menu.hidden && !nav.hidden && !menu.contains(event.target)) setMenu(false);
   });
 
+  const projects = document.querySelector('.project-dock');
+  if (projects) {
+    const wide = window.matchMedia('(min-width: 1170px)');
+    projects.open = wide.matches;
+    projects.dataset.floating = '';
+    wide.addEventListener('change', () => { projects.open = wide.matches; });
+    document.addEventListener('click', (event) => {
+      if (!wide.matches && !projects.contains(event.target)) projects.open = false;
+    });
+    projects.addEventListener('focusout', (event) => {
+      if (!wide.matches && event.relatedTarget && !projects.contains(event.relatedTarget)) {
+        projects.open = false;
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && projects.open && (!wide.matches || projects.contains(event.target))) {
+        projects.open = false;
+        projects.querySelector('summary').focus();
+      }
+    });
+  }
+
   const album = document.querySelector('[data-album]');
   const controls = album?.querySelector('.photo-controls');
   if (!controls) return;

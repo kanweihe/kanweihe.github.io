@@ -30,19 +30,51 @@ layout: default
   {% include snapshots.html %}
 </section>
 
-<section class="chapter">
+{% if p.projects.size > 0 %}
+  <aside aria-label="{{ t.sections.projects }}">
+    <details class="project-dock" open>
+      <summary>{{ t.sections.projects }}</summary>
+      <ul>
+        {% for project in p.projects %}
+          <li>
+            <a href="{{ project.url | escape }}" target="_blank" rel="noopener">
+              <span>{{ project[current_lang] | default: project.title | escape }} {% include icon.html name="external" %}</span>
+              <small>
+                {% if project.url contains 'https://github.com/' %}{% include icon.html name="github" %}{% endif %}
+                {{ project.url | remove_first: 'https://' | remove_first: 'github.com/' | escape }}
+              </small>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </details>
+  </aside>
+{% endif %}
+
+<section class="chapter" aria-labelledby="selected-publications">
   <div class="section-head">
-    <h2>{{ t.sections.selected_publications }}</h2>
+    <h2 id="selected-publications">{{ t.sections.selected_publications }}</h2>
     <a class="more" href="{{ '/publications/' | prepend: t.prefix | relative_url }}">{{ t.actions.all_publications }} {% include icon.html name="right" %}</a>
   </div>
-  {% assign pubs = site.pages | where: "content_type", "publication" | sort: "order" %}
-  {% for pub in pubs limit:2 %}{% include publication-card.html pub=pub compact=true %}{% endfor %}
+  {% comment %}Keep the editorial order when dates are tied or only a year is known.{% endcomment %}
+  {% assign pubs = site.pages | where: 'content_type', 'publication' | sort: 'order' %}
+  {% assign groups = pubs | group_by_exp: 'pub', "pub.date | date: '%Y-%m-%d' | default: pub.year | append: ''" | sort: 'name' | reverse %}
+  {% assign newest = '' | split: ',' %}
+  {% for group in groups %}
+    {% assign newest = newest | concat: group.items %}
+    {% if newest.size >= 2 %}{% break %}{% endif %}
+  {% endfor %}
+  {% for pub in newest limit:2 %}{% include publication-card.html pub=pub compact=true %}{% endfor %}
 </section>
 
 {% assign posts = site.pages | where: 'content_type', 'blog' | sort: 'date' | reverse %}
-{% for post in posts limit:1 %}
-  {% include blog-card.html post=post latest=true %}
-{% endfor %}
+<section class="chapter" aria-labelledby="latest-posts">
+  <div class="section-head">
+    <h2 id="latest-posts">{{ t.sections.latest_posts }}</h2>
+    <a class="more" href="{{ '/blogs/' | prepend: t.prefix | relative_url }}">{{ t.actions.all_posts }} {% include icon.html name="right" %}</a>
+  </div>
+  {% for post in posts limit:2 %}{% include blog-card.html post=post compact=true %}{% endfor %}
+</section>
 
 <section class="chapter split">
   <h2>{{ t.sections.research_interests }}</h2>
