@@ -1,5 +1,8 @@
 <footer class="wrap colophon">
   <span>© {{ 'now' | date: '%Y' }} {{ display_name }}</span>
   <a href="mailto:{{ site.data.profile.email }}">{{ site.data.profile.email }}</a>
+  {% if site.ga4_measurement_id and site.ga4_measurement_id != '' %}
+    <button type="button" class="analytics-settings" aria-controls="analytics-consent" aria-expanded="false" hidden>{{ t.analytics.settings }}</button>
+  {% endif %}
   <a href="#top">{{ t.actions.back_top }} {% include icon.html name="up" %}</a>
 </footer>

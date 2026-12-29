@@ -2,7 +2,7 @@
 {% assign pub_path = publication.url | prepend: t.prefix %}
 {% assign local_pub = site.pages | where: 'url', pub_path | first | default: publication %}
 {% assign pub_link = local_pub.url | relative_url %}
-<article class="paper{% if include.compact %} compact{% endif %}">
+<article class="paper{% if include.compact %} compact{% endif %}" data-publication="{{ publication.url | split: '/' | last | escape }}">
   {% if publication.illustration %}
     <a class="diagram" href="{{ pub_link }}" tabindex="-1" aria-hidden="true">
       <img src="{{ publication.illustration | relative_url }}" width="360" height="230" alt="" loading="lazy">

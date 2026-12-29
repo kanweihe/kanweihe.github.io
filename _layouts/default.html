@@ -39,5 +39,8 @@
   {% include header.html %}
   <main id="main" class="wrap">{{ content }}</main>
   {% include footer.html %}
+  {% if site.ga4_measurement_id and site.ga4_measurement_id != '' %}
+    {% include analytics.html %}
+  {% endif %}
 </body>
 </html>

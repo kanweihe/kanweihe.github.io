@@ -8,7 +8,7 @@
     <ul>
       {% for project in p.projects %}
         <li>
-          <a href="{{ project.url | escape }}" target="_blank" rel="noopener">
+          <a href="{{ project.url | escape }}" data-event="project_click" target="_blank" rel="noopener">
             <span>{{ project[current_lang] | default: project.title | escape }}</span>
             <small>
               {{ project.url | remove_first: 'https://' | remove_first: 'github.com/' | escape }}

@@ -1,10 +1,25 @@
 # Kanwei He
 
-Personal research website built with Jekyll for GitHub Pages. All fonts, illustrations, styles and scripts are local. Building the site requires no Node installation or third-party Jekyll plugins.
+Personal research website built with Jekyll for GitHub Pages. Fonts, illustrations and styles are local. Building the site requires no Node installation or third-party Jekyll plugins.
 
 ## Local preview
 
 From the repository root, with Jekyll installed, run `jekyll serve` and open [the local site](http://localhost:4000/). Run `jekyll build --safe` to generate the static files in `_site/`.
+
+## Optional Google Analytics 4
+
+Set `ga4_measurement_id` in `_config.yml` to the public `G-` ID of the website's [GA4 web data stream](https://support.google.com/analytics/answer/12270356). Leave it empty to disable analytics. Never put passwords or API secrets in this repository.
+
+The Google tag loads only on the configured HTTPS origin after the visitor opts in. Both languages share one choice, adjustable through **Cookie settings** in the footer. Local previews and offline copies do not send data. The tag disables advertising personalization and Google signals. The page URL uses the published path and the referrer is limited to the origin.
+
+| Event | What it measures |
+| --- | --- |
+| `page_view` | A page load after consent, including blogs and individual publications |
+| `publication_click` | A publication overview, paper, code or benchmark link. Both languages share the same `publication_id` and `resource_type` values. |
+| `cv_click` | A click on the CV link |
+| `project_click` | A click from the homepage to a project site |
+
+The three click events include `link_url`. Click counts do not prove a download finished or a destination loaded. Check **Realtime** after opting in. For reporting by paper and resource, register `publication_id` and `resource_type` as event-scoped custom dimensions in GA4. Enhanced measurement may also report generic `click` and `file_download` events. Count the named events above separately.
 
 ## Languages
 

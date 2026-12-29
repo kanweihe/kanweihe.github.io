@@ -1,0 +1,13 @@
+<aside id="analytics-consent" aria-label="{{ t.analytics.settings }}" hidden>
+  <div class="wrap">
+    <p>{{ t.analytics.notice }} <a class="inline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">{{ t.analytics.privacy }}</a></p>
+    <div>
+      <button type="button" value="denied">{{ t.analytics.decline }}</button>
+      <button type="button" value="granted">{{ t.analytics.allow }}</button>
+    </div>
+  </div>
+</aside>
+<script defer src="{{ '/assets/js/analytics.js' | relative_url }}"
+        data-id="{{ site.ga4_measurement_id | escape }}"
+        data-origin="{{ site.url | escape }}"
+        data-page="{{ page.url | relative_url | escape }}"></script>

@@ -12,7 +12,7 @@ layout: default
     {% if page.lang == 'zh' %}<p class="original-title" lang="en">{{ pub.title | escape }}</p>{% endif %}
     {% include authors.html authors=pub.authors %}
     <p class="venue" lang="en">{{ pub.venue }}</p>
-    <div class="resources">{% include resources.html pub=pub %}</div>
+    <div class="resources" data-publication="{{ pub.url | split: '/' | last | escape }}">{% include resources.html pub=pub %}</div>
   </header>
   <div class="study">
     <div class="prose">{{ content }}</div>

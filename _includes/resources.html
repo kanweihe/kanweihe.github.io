@@ -1,9 +1,11 @@
 {% if include.pub.paper_url and include.pub.paper_url != '#' %}
-  <a href="{{ include.pub.paper_url | escape }}" target="_blank" rel="noopener">{{ t.actions.paper }} {% include icon.html name="external" %}</a>
+  <a href="{{ include.pub.paper_url | escape }}" data-resource="paper" target="_blank" rel="noopener">{{ t.actions.paper }} {% include icon.html name="external" %}</a>
 {% endif %}
 {% if include.pub.code_url and include.pub.code_url != '#' %}
-  <a href="{{ include.pub.code_url | escape }}" target="_blank" rel="noopener">{% if include.pub.benchmark_url == include.pub.code_url %}{{ t.actions.code_benchmark | escape }}{% else %}{{ t.actions.code }}{% endif %} {% include icon.html name="external" %}</a>
+  {% assign code_type = 'code' %}
+  {% if include.pub.benchmark_url == include.pub.code_url %}{% assign code_type = 'code_benchmark' %}{% endif %}
+  <a href="{{ include.pub.code_url | escape }}" data-resource="{{ code_type }}" target="_blank" rel="noopener">{{ t.actions[code_type] | escape }} {% include icon.html name="external" %}</a>
 {% endif %}
 {% if include.pub.benchmark_url and include.pub.benchmark_url != '#' and include.pub.benchmark_url != include.pub.code_url %}
-  <a href="{{ include.pub.benchmark_url | escape }}" target="_blank" rel="noopener">{{ t.actions.benchmark }} {% include icon.html name="external" %}</a>
+  <a href="{{ include.pub.benchmark_url | escape }}" data-resource="benchmark" target="_blank" rel="noopener">{{ t.actions.benchmark }} {% include icon.html name="external" %}</a>
 {% endif %}

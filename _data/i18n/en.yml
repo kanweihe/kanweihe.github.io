@@ -3,6 +3,12 @@ html_lang: "en"
 switch_label: "中文"
 switch_title: "切换到中文"
 date_format: "%B %-d, %Y"
+analytics:
+  settings: "Cookie settings"
+  notice: "May I use Google Analytics cookies to see which pages you visit and which links you click?"
+  privacy: "How Google uses data"
+  allow: "Allow"
+  decline: "Decline"
 accessibility:
   skip: "Skip to content"
   main: "Main"

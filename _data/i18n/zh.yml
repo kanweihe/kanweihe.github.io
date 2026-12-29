@@ -3,6 +3,12 @@ html_lang: "zh-Hans"
 switch_label: "English"
 switch_title: "Switch to English"
 date_format: "%Y 年 %-m 月 %-d 日"
+analytics:
+  settings: "Cookie 设置"
+  notice: "是否允许本站使用 Google Analytics Cookie 统计页面浏览和链接点击？"
+  privacy: "Google 如何使用数据"
+  allow: "允许"
+  decline: "拒绝"
 description: "何阚威的个人学术主页，记录具身智能、机器人学习与强化学习方面的研究和生活。"
 headline: "人工智能与机器人研究"
 accessibility:
