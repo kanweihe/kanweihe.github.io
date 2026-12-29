@@ -26,6 +26,7 @@ sections:
   selected_publications: "精选论文"
   latest_posts: "最新博文"
   projects: "我的项目网站"
+  projects_short: "项目"
   interests: "实验室之外"
 actions:
   email: "邮箱"
@@ -34,6 +35,7 @@ actions:
   scholar: "谷歌学术"
   all_publications: "全部论文"
   all_posts: "全部博文"
+  view_all: "全部"
   read: "阅读全文"
   back_top: "回到顶部"
   back_home: "返回首页"

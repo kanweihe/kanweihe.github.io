@@ -1,3 +1,9 @@
 {% assign author_name = site.data.profile.name | escape %}
 {% capture emphasis %}<strong>{{ author_name }}</strong>{% endcapture %}
-<p class="authors" lang="en">{{ include.authors | escape | replace: author_name, emphasis }}</p>
+{% assign names = include.authors | split: ', ' %}
+<p class="authors" lang="en">
+  {%- for name in names -%}
+    <span>{{ name | escape | replace: author_name, emphasis }}{% unless forloop.last %},{% endunless %}</span>
+    {%- unless forloop.last %}{{ ' ' }}{% endunless -%}
+  {%- endfor -%}
+</p>

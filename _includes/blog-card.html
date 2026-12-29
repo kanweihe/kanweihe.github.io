@@ -12,9 +12,9 @@
       <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: t.date_format }}</time>
     </p>
     {% if include.compact %}
-      <h3><a href="{{ post_link }}">{% include blog-title.html post=local_post %}</a></h3>
+      <h3><a href="{{ post_link }}">{% include title.html item=local_post %}</a></h3>
     {% else %}
-      <h2><a href="{{ post_link }}">{% include blog-title.html post=local_post %}</a></h2>
+      <h2><a href="{{ post_link }}">{% include title.html item=local_post %}</a></h2>
     {% endif %}
     <p>{{ local_post.summary }}</p>
     <a class="more" href="{{ post_link }}">{{ t.actions.read }} {% include icon.html name="right" %}</a>

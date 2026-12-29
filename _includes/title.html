@@ -1,0 +1,16 @@
+{%- assign title = include.item.title -%}
+{%- if include.item.title_break -%}
+  {%- assign cuts = include.item.title_break | join: ',' | split: ',' -%}
+  {%- assign start = 0 -%}
+  {%- for cut in cuts -%}
+    {%- assign length = cut | minus: start -%}
+    {%- assign phrase = title | slice: start, length -%}
+    <span class="title-part">{{ phrase | rstrip | escape }}</span>
+    {%- assign ending = phrase | slice: -1 -%}
+    {%- if ending == ' ' -%}{{ ' ' }}{%- endif -%}
+    {%- assign start = cut | plus: 0 -%}
+  {%- endfor -%}
+  <span class="title-part">{{ title | slice: start, title.size | escape }}</span>
+{%- else -%}
+  {{ title | escape }}
+{%- endif -%}

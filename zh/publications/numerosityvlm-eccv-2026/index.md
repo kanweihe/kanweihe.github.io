@@ -3,6 +3,7 @@ layout: publication
 nav: publications
 lang: zh
 title: "NumerosityVLM：从认知科学视角解读视觉语言模型的数量表征"
+title_break: [14, 21, 29]
 summary: "我们借鉴认知科学研究中的方法，设计了一套基准测试，用来分析视觉语言模型如何表示和理解物体的数量。"
 ---
 ## 研究简介

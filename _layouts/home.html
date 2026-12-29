@@ -11,7 +11,7 @@ layout: default
   <div class="bio">
     <h1 id="name" lang="en">{{ p.name }}<span class="seal" lang="zh-Hans">{{ p.chinese_name }}</span></h1>
     {% if current_lang == 'zh' %}
-      <p>我是{{ p.chinese_name }}，来自南京，研究<strong>人工智能与机器人</strong>。在陌生的房间里，机器人怎样找到指定的物品，又该在什么时候停下？</p>
+      <p>我是{{ p.chinese_name }}，来自南京，研究<strong>人工智能与机器人</strong>。在陌生的<span class="title-part">房间里，</span>机器人怎样找到<span class="title-part">指定的物品，</span>又该在什么时候停下？</p>
       <p>在曼彻斯特大学读硕士期间，我在<a class="inline" href="{{ lab_url }}">认知机器人实验室</a>（CoRoLab）研究具身智能和机器人学习。</p>
     {% else %}
       <p>I’m an <strong>AI and robotics researcher</strong> from {{ p.location }}. {{ p.tagline }}</p>
@@ -22,7 +22,7 @@ layout: default
         <svg aria-hidden="true" viewBox="0 0 28 28" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round">
           <path d="m15 2-2 24M2 13l24 2M6 5l16 18M5 21 23 7"/>
         </svg>
-        {{ bio.phd_notice }}
+        <span>{{ bio.phd_notice | escape | replace: ' 年', '&nbsp;年' | replace: ' 或 ', '&nbsp;或&nbsp;' }}</span>
       </p>
     {% endif %}
     {% include social-buttons.html %}
@@ -33,15 +33,19 @@ layout: default
 {% if p.projects.size > 0 %}
   <aside aria-label="{{ t.sections.projects }}">
     <details class="project-dock" open>
-      <summary>{{ t.sections.projects }}</summary>
+      <summary>
+        <span class="project-label">{{ t.sections.projects }}</span>
+        <span class="project-tab">{{ t.sections.projects_short }}</span>
+      </summary>
       <ul>
         {% for project in p.projects %}
           <li>
             <a href="{{ project.url | escape }}" target="_blank" rel="noopener">
-              <span>{{ project[current_lang] | default: project.title | escape }} {% include icon.html name="external" %}</span>
+              <span>{{ project[current_lang] | default: project.title | escape }}</span>
               <small>
                 {% if project.url contains 'https://github.com/' %}{% include icon.html name="github" %}{% endif %}
                 {{ project.url | remove_first: 'https://' | remove_first: 'github.com/' | escape }}
+                {% include icon.html name="external" %}
               </small>
             </a>
           </li>
@@ -54,7 +58,11 @@ layout: default
 <section class="chapter" aria-labelledby="selected-publications">
   <div class="section-head">
     <h2 id="selected-publications">{{ t.sections.selected_publications }}</h2>
-    <a class="more" href="{{ '/publications/' | prepend: t.prefix | relative_url }}">{{ t.actions.all_publications }} {% include icon.html name="right" %}</a>
+    <a class="more" aria-describedby="selected-publications" href="{{ '/publications/' | prepend: t.prefix | relative_url }}">
+      <span class="full-label">{{ t.actions.all_publications }}</span>
+      <span class="short-label">{{ t.actions.view_all }}</span>
+      {% include icon.html name="right" %}
+    </a>
   </div>
   {% comment %}Keep the editorial order when dates are tied or only a year is known.{% endcomment %}
   {% assign pubs = site.pages | where: 'content_type', 'publication' | sort: 'order' %}
@@ -71,7 +79,11 @@ layout: default
 <section class="chapter" aria-labelledby="latest-posts">
   <div class="section-head">
     <h2 id="latest-posts">{{ t.sections.latest_posts }}</h2>
-    <a class="more" href="{{ '/blogs/' | prepend: t.prefix | relative_url }}">{{ t.actions.all_posts }} {% include icon.html name="right" %}</a>
+    <a class="more" aria-describedby="latest-posts" href="{{ '/blogs/' | prepend: t.prefix | relative_url }}">
+      <span class="full-label">{{ t.actions.all_posts }}</span>
+      <span class="short-label">{{ t.actions.view_all }}</span>
+      {% include icon.html name="right" %}
+    </a>
   </div>
   {% for post in posts limit:2 %}{% include blog-card.html post=post compact=true %}{% endfor %}
 </section>

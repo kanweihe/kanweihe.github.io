@@ -8,7 +8,7 @@ layout: default
   <a class="back" href="{{ '/publications/' | prepend: t.prefix | relative_url }}">{% include icon.html name="left" %} {{ t.nav.publications }}</a>
   <header>
     <p class="byline"><span>{{ pub.year }}</span>{% if pub.status %}<span>{{ t.status[pub.status] | default: pub.status }}</span>{% endif %}</p>
-    <h1>{{ page.title | escape }}</h1>
+    <h1>{% include title.html item=page %}</h1>
     {% if page.lang == 'zh' %}<p class="original-title" lang="en">{{ pub.title | escape }}</p>{% endif %}
     {% include authors.html authors=pub.authors %}
     <p class="venue" lang="en">{{ pub.venue }}</p>

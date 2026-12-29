@@ -16,9 +16,9 @@
       {% if publication.status %}<span>{{ t.status[publication.status] | default: publication.status }}</span>{% endif %}
     </p>
     {% if include.compact %}
-      <h3><a href="{{ pub_link }}">{{ local_pub.title | escape }}</a></h3>
+      <h3><a href="{{ pub_link }}">{% include title.html item=local_pub %}</a></h3>
     {% else %}
-      <h2><a href="{{ pub_link }}">{{ local_pub.title | escape }}</a></h2>
+      <h2><a href="{{ pub_link }}">{% include title.html item=local_pub %}</a></h2>
     {% endif %}
     {% include authors.html authors=publication.authors %}
     {% unless include.compact %}<p class="summary">{{ local_pub.summary }}</p>{% endunless %}

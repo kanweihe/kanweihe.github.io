@@ -3,6 +3,7 @@ layout: blog-post
 nav: blogs
 lang: zh
 title: "我在 CoRoLab 做研究的这一年"
+title_break: 11
 summary: "在曼彻斯特大学做研究的这一年里，我越来越关心机器人如何把看到、理解的东西变成可靠的行动。"
 tags:
   - CoRoLab

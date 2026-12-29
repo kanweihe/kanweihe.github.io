@@ -46,7 +46,7 @@
 
   const projects = document.querySelector('.project-dock');
   if (projects) {
-    const wide = window.matchMedia('(min-width: 1170px)');
+    const wide = window.matchMedia('(min-width: 1340px)');
     projects.open = wide.matches;
     projects.dataset.floating = '';
     wide.addEventListener('change', () => { projects.open = wide.matches; });

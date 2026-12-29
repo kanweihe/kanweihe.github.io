@@ -24,6 +24,7 @@ sections:
   selected_publications: "Selected publications"
   latest_posts: "Latest posts"
   projects: "My project sites"
+  projects_short: "Projects"
   interests: "Outside the lab"
 actions:
   email: "Email"
@@ -32,6 +33,7 @@ actions:
   scholar: "Google Scholar"
   all_publications: "All publications"
   all_posts: "All posts"
+  view_all: "View all"
   read: "Read post"
   back_top: "Back to top"
   back_home: "Back to home"

@@ -3,6 +3,7 @@ layout: publication
 nav: publications
 lang: zh
 title: "DemandOMT：用视觉语言模型从人的隐含需求推断导航目标"
+title_break: [10, 17, 24]
 summary: "视觉语言模型结合人的需求和眼前的场景，推断机器人应该寻找什么。机器人再用强化学习习得的导航策略接近目标。"
 ---
 ## 研究简介

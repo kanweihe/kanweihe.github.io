@@ -3,6 +3,7 @@ layout: publication
 nav: publications
 lang: zh
 title: "基于强化学习的目标物体导航：用深度感知门控改进停止决策"
+title_break: [7, 14, 21]
 summary: "让智能体根据深度信息判断自己是否已经足够接近目标，减少过早停止的情况，提高导航成功率。"
 ---
 ## 研究简介
