@@ -46,20 +46,24 @@
 
   const projects = document.querySelector('.project-dock');
   if (projects) {
-    const wide = window.matchMedia('(min-width: 1340px)');
-    projects.open = wide.matches;
-    projects.dataset.floating = '';
-    wide.addEventListener('change', () => { projects.open = wide.matches; });
+    const wide = window.matchMedia('(min-width: 1580px)');
+    const floating = window.matchMedia('(min-width: 1240px)');
+    function layoutProjects() {
+      projects.open = wide.matches;
+    }
+    layoutProjects();
+    wide.addEventListener('change', layoutProjects);
+    floating.addEventListener('change', layoutProjects);
     document.addEventListener('click', (event) => {
-      if (!wide.matches && !projects.contains(event.target)) projects.open = false;
+      if (floating.matches && !wide.matches && !projects.contains(event.target)) projects.open = false;
     });
     projects.addEventListener('focusout', (event) => {
-      if (!wide.matches && event.relatedTarget && !projects.contains(event.relatedTarget)) {
+      if (floating.matches && !wide.matches && event.relatedTarget && !projects.contains(event.relatedTarget)) {
         projects.open = false;
       }
     });
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && projects.open && (!wide.matches || projects.contains(event.target))) {
+      if (event.key === 'Escape' && projects.open && ((floating.matches && !wide.matches) || projects.contains(event.target))) {
         projects.open = false;
         projects.querySelector('summary').focus();
       }

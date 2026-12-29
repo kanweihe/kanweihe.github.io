@@ -26,34 +26,10 @@ layout: default
       </p>
     {% endif %}
     {% include social-buttons.html %}
+    {% if p.projects.size > 0 %}{% include project-links.html %}{% endif %}
   </div>
   {% include snapshots.html %}
 </section>
-
-{% if p.projects.size > 0 %}
-  <aside aria-label="{{ t.sections.projects }}">
-    <details class="project-dock" open>
-      <summary>
-        <span class="project-label">{{ t.sections.projects }}</span>
-        <span class="project-tab">{{ t.sections.projects_short }}</span>
-      </summary>
-      <ul>
-        {% for project in p.projects %}
-          <li>
-            <a href="{{ project.url | escape }}" target="_blank" rel="noopener">
-              <span>{{ project[current_lang] | default: project.title | escape }}</span>
-              <small>
-                {% if project.url contains 'https://github.com/' %}{% include icon.html name="github" %}{% endif %}
-                {{ project.url | remove_first: 'https://' | remove_first: 'github.com/' | escape }}
-                {% include icon.html name="external" %}
-              </small>
-            </a>
-          </li>
-        {% endfor %}
-      </ul>
-    </details>
-  </aside>
-{% endif %}
 
 <section class="chapter" aria-labelledby="selected-publications">
   <div class="section-head">

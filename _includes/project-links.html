@@ -1,0 +1,22 @@
+<aside aria-label="{{ t.sections.projects }}">
+  <details class="project-dock">
+    <summary>
+      <span class="project-label">{{ t.sections.projects }}</span>
+      <span class="project-tab">{{ t.sections.projects_short }}</span>
+      <span class="project-toggle" aria-hidden="true">+</span>
+    </summary>
+    <ul>
+      {% for project in p.projects %}
+        <li>
+          <a href="{{ project.url | escape }}" target="_blank" rel="noopener">
+            <span>{{ project[current_lang] | default: project.title | escape }}</span>
+            <small>
+              {{ project.url | remove_first: 'https://' | remove_first: 'github.com/' | escape }}
+              <span aria-hidden="true">↗</span>
+            </small>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </details>
+</aside>

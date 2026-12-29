@@ -17,7 +17,7 @@ For a new publication or blog post, create the English page first. Add its trans
 ## Home page
 
 - `_data/profile.yml` contains the names, contact links, PhD notice, photos, education, research interests and lab experience. Set `phd_notice` to an empty string to hide the notice.
-- Add project links under `projects` in the same file. Each has an English `title`, a Chinese `zh` title and a shared `url`. The panel opens by default on wide screens and collapses to a tab on smaller screens.
+- Add project links under `projects` in the same file. Each has an English `title`, a Chinese `zh` title and a shared `url`. The text list is visible in the left margin on wide screens, opens beside the page on laptops and sits below the contact links on smaller screens.
 - The first entry in `snapshots` is the opening photograph. Each entry has a site-relative `src`, descriptive `alt`, a short `caption` and an optional CSS `position` to adjust the crop. If there are no entries, the portrait in `photo` is used.
 - `_layouts/home.html` contains the introduction and the links to the lab and volleyball stories. The research experience section automatically links to the newest blog entry tagged `CoRoLab`.
 - The navigation keys `publications`, `blogs` and `volleyball` match their URL paths.
