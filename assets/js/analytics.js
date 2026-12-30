@@ -25,15 +25,17 @@
       ad_user_data: 'denied',
       ad_personalization: 'denied'
     });
-    gtag('js', new Date());
-    gtag('set', { allow_google_signals: false, allow_ad_personalization_signals: false });
-    gtag('config', id, {
-      // Use the published path, never a visitor's query string or a mistyped 404 URL.
+    // The tag can send its first page view as soon as it processes 'js'.
+    gtag('set', {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
       page_location: origin + page,
       page_referrer: document.referrer ? new URL(document.referrer).origin : '',
       cookie_prefix: 'khsite',
       cookie_domain: 'none'
     });
+    gtag('js', new Date());
+    gtag('config', id);
     const script = document.createElement('script');
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;

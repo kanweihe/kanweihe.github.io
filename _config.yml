@@ -3,7 +3,7 @@ description: "Personal academic website of Kanwei He — Embodied AI, Robotics, 
 url: "https://kanweihe.github.io"
 baseurl: ""
 # Public GA4 web stream ID. Leave empty to disable the tag and consent UI.
-ga4_measurement_id: ""
+ga4_measurement_id: "G-P836KNS9GD"
 
 markdown: kramdown
 permalink: pretty
